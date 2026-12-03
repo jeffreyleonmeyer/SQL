@@ -1,0 +1,101 @@
+Sample Spotify Data
+
+--
+-- File generated with Letos v4.0.4 on Sun Nov 29 10:23:21 2026
+--
+-- Text encoding used: UTF-8
+--
+PRAGMA foreign_keys = off;
+BEGIN TRANSACTION;
+
+-- Table: Spotifydata
+DROP TABLE IF EXISTS Spotifydata;
+
+CREATE TABLE IF NOT EXISTS Spotifydata (
+    id               INTEGER        PRIMARY KEY,
+    artist_name      VARCHAR        NOT NULL,
+    track_name       VARCHAR        NOT NULL,
+    track_id         VARCHAR        NOT NULL,
+    popularity       INTEGER        NOT NULL,
+    danceability     DECIMAL (4, 3) NOT NULL,
+    energy           DECIMAL (4, 3) NOT NULL,
+    song_key         INTEGER        NOT NULL,
+    loudness         DECIMAL (5, 3) NOT NULL,
+    song_mode        INTEGER        NOT NULL,
+    speechiness      DECIMAL (5, 4) NOT NULL,
+    acousticness     DECIMAL (6, 5) NOT NULL,
+    instrumentalness DECIMAL (8, 7) NOT NULL,
+    liveness         DECIMAL (5, 4) NOT NULL,
+    valence          DECIMAL (4, 3) NOT NULL,
+    tempo            DECIMAL (6, 3) NOT NULL,
+    duration_ms      INTEGER        NOT NULL,
+    time_signature   INTEGER        NOT NULL
+);
+
+
+#-------------------------------------------------------------------------
+# Query #1 What are the top songs by popularity and danceability.
+
+SELECT artist_name,track_name,popularity,danceability FROM Spotifydata WHERE popularity >=80 AND danceability >=.5 ORDER BY popularity DESC
+
+Olivia Rodrigo,good 4 u,95,0.563
+Ed Sheeran,Bad Habits,95,0.807
+Glass Animals,Heat Waves,94,0.761
+Bad Bunny,Yonaguni,94,0.644
+The Weeknd,Blinding Lights,93,0.514
+Måneskin,Beggin',93,0.714
+Doja Cat,Need to Know,93,0.664
+Olivia Rodrigo,drivers license,92,0.561
+The Kid LAROI,STAY (with Justin Bieber),92,0.591
+The Neighbourhood,Sweater Weather,92,0.612
+Lil Nas X,MONTERO (Call Me By Your Name),90,0.593
+Justin Bieber,Peaches (feat. Daniel Caesar & Giveon),90,0.677
+Lil Nas X,INDUSTRY BABY (feat. Jack Harlow),90,0.741
+The Weeknd,Save Your Tears,90,0.68
+Harry Styles,Watermelon Sugar,90,0.548
+Dua Lipa,Levitating (feat. DaBaby),89,0.702
+24kGoldn,Mood (feat. iann dior),89,0.701
+Doja Cat,Kiss Me More (feat. SZA),88,0.764
+Tiësto,The Business,88,0.798
+Riton,Friday (feat. Mufasa & Hypeman) - Dopamine Re-Edit,88,0.824
+Ariana Grande,positions,88,0.737
+Lewis Capaldi,Someone You Loved,88,0.501
+Måneskin,I WANNA BE YOUR SLAVE,88,0.75
+Tate McRae,you broke me first,88,0.667
+Bad Bunny,DÁKITI,87,0.731
+Kali Uchis,telepatía,87,0.653
+Bad Bunny,LA NOCHE DE ANOCHE,87,0.856
+Doja Cat,Streets,87,0.749
+Bruno Mars,Leave The Door Open,86,0.586
+Farruko,Pepas,86,0.762
+Joel Corry,Head & Heart (feat. MNEK),86,0.734
+Sebastian Yatra,Pareja Del Año,86,0.715
+The Kid LAROI,WITHOUT YOU,85,0.662
+Ariana Grande,34+35,85,0.83
+Dua Lipa,Don't Start Now,84,0.793
+Myke Towers,Bandido,82,0.713
+Polo G,RAPSTAR,82,0.789
+Los Legendarios,Fiel,82,0.849
+
+#------------------------------------------------------
+# Query 2 Find the top artists
+
+WITH popularity_average_CTE AS (SELECT s.artist_name,AVG(s.popularity) AS average_popularity
+FROM SpotifyData s GROUP BY s.artist_name
+)
+ 
+SELECT  artist_name, average_popularity, 'Top Star' AS tag
+FROM popularity_average_CTE
+WHERE average_popularity>=90;
+
+artist_name	average_popularity	tag
+Ed Sheeran	95	Top Star
+Glass Animals	94	Top Star
+Harry Styles	90	Top Star
+Justin Bieber	90	Top Star
+Lil Nas X	90	Top Star
+Måneskin	90.5	Top Star
+Olivia Rodrigo	92.25	Top Star
+The Neighbourhood	92	Top Star
+The Weeknd	91.5	Top Star
+
